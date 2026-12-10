@@ -131,12 +131,54 @@
 
     const s = Math.min(w, h);
     const small = w < 520;
+    /* Short landscape (and squat portrait) — park planets in side gutters
+       so they don't collide with the centered planet-guide copy. */
+    const short = h < 500;
+    const landscape = w > h && short;
+    const driftScale = short ? 0.35 : 1;
+
+    const layout = landscape
+      ? {
+          decorA: { relX: 0.07, relY: 0.22, r: 0.055 },
+          volleyball: { relX: 0.93, relY: 0.2, r: 0.04 },
+          health: { relX: 0.08, relY: 0.72, r: 0.032 },
+          travel: { relX: 0.92, relY: 0.55, r: 0.03 },
+          books: { relX: 0.1, relY: 0.9, r: 0.026 },
+          career: { relX: 0.9, relY: 0.85, r: 0.028 },
+        }
+      : short
+        ? {
+            decorA: { relX: 0.08, relY: 0.16, r: small ? 0.05 : 0.06 },
+            volleyball: { relX: 0.9, relY: 0.14, r: small ? 0.038 : 0.045 },
+            health: { relX: 0.12, relY: 0.78, r: small ? 0.032 : 0.038 },
+            travel: { relX: 0.88, relY: 0.42, r: small ? 0.03 : 0.034 },
+            books: { relX: 0.22, relY: 0.9, r: small ? 0.026 : 0.028 },
+            career: { relX: 0.86, relY: 0.82, r: small ? 0.028 : 0.032 },
+          }
+        : small
+          ? {
+              /* Narrow portrait: decor up top; project planets across the lower sky under the guide. */
+              decorA: { relX: 0.1, relY: 0.12, r: 0.055 },
+              volleyball: { relX: 0.88, relY: 0.14, r: 0.04 },
+              health: { relX: 0.16, relY: 0.78, r: 0.036 },
+              travel: { relX: 0.82, relY: 0.72, r: 0.032 },
+              books: { relX: 0.38, relY: 0.88, r: 0.028 },
+              career: { relX: 0.72, relY: 0.86, r: 0.03 },
+            }
+          : {
+              decorA: { relX: 0.1, relY: 0.2, r: 0.072 },
+              volleyball: { relX: 0.88, relY: 0.28, r: 0.055 },
+              health: { relX: 0.18, relY: 0.68, r: 0.046 },
+              travel: { relX: 0.62, relY: 0.22, r: 0.04 },
+              books: { relX: 0.32, relY: 0.72, r: 0.028 },
+              career: { relX: 0.82, relY: 0.7, r: 0.036 },
+            };
 
     planets.push({
-      relX: 0.1,
-      relY: 0.2,
-      r: s * (small ? 0.06 : 0.072),
-      drift: s * 0.012,
+      relX: layout.decorA.relX,
+      relY: layout.decorA.relY,
+      r: s * layout.decorA.r,
+      drift: s * 0.012 * driftScale,
       phase: 1.7,
       ring: false,
       core: [120, 90, 140],
@@ -144,10 +186,10 @@
       rim: [180, 160, 210],
     });
     planets.push({
-      relX: 0.88,
-      relY: 0.28,
-      r: s * (small ? 0.045 : 0.055),
-      drift: s * 0.009,
+      relX: layout.volleyball.relX,
+      relY: layout.volleyball.relY,
+      r: s * layout.volleyball.r,
+      drift: s * 0.009 * driftScale,
       phase: 4.1,
       ring: true,
       tilt: 0.42,
@@ -158,10 +200,10 @@
       label: "Volleyball",
     });
     planets.push({
-      relX: small ? 0.2 : 0.18,
-      relY: small ? 0.72 : 0.68,
-      r: s * (small ? 0.038 : 0.046),
-      drift: s * 0.01,
+      relX: layout.health.relX,
+      relY: layout.health.relY,
+      r: s * layout.health.r,
+      drift: s * 0.01 * driftScale,
       phase: 3.2,
       ring: false,
       core: [90, 135, 122],
@@ -171,10 +213,10 @@
       label: "Health",
     });
     planets.push({
-      relX: small ? 0.78 : 0.62,
-      relY: small ? 0.62 : 0.22,
-      r: s * (small ? 0.034 : 0.04),
-      drift: s * 0.011,
+      relX: layout.travel.relX,
+      relY: layout.travel.relY,
+      r: s * layout.travel.r,
+      drift: s * 0.011 * driftScale,
       phase: 0.8,
       ring: false,
       core: [106, 116, 180],
@@ -184,10 +226,10 @@
       label: "Travel",
     });
     planets.push({
-      relX: small ? 0.55 : 0.32,
-      relY: small ? 0.78 : 0.72,
-      r: s * (small ? 0.03 : 0.028),
-      drift: s * 0.008,
+      relX: layout.books.relX,
+      relY: layout.books.relY,
+      r: s * layout.books.r,
+      drift: s * 0.008 * driftScale,
       phase: 5.2,
       ring: false,
       core: [140, 105, 70],
@@ -197,10 +239,10 @@
       label: "Books",
     });
     planets.push({
-      relX: small ? 0.88 : 0.82,
-      relY: small ? 0.72 : 0.7,
-      r: s * (small ? 0.032 : 0.036),
-      drift: s * 0.009,
+      relX: layout.career.relX,
+      relY: layout.career.relY,
+      r: s * layout.career.r,
+      drift: s * 0.009 * driftScale,
       phase: 2.4,
       ring: false,
       core: [70, 130, 125],
@@ -519,6 +561,8 @@
 
   function onClick(e) {
     if (!cosmicNavEnabled()) return;
+    /* DOM links win over canvas planet hit-tests when they share space. */
+    if (e.target instanceof Element && e.target.closest("a, button")) return;
     const hit = projectPlanetAt(e.clientX, e.clientY);
     if (hit?.href) {
       window.location.href = hit.href;

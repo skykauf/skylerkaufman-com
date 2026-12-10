@@ -1,0 +1,54 @@
+name: Mobile
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Weekly production pass — Sunday 15:00 UTC (~Sunday morning PT)
+    - cron: "0 15 * * 0"
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Override BASE_URL (defaults to local webServer on PR)"
+        required: false
+        type: string
+
+jobs:
+  playwright-mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MOBILE_PATHS: "/"
+      MOBILE_VISUAL: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Use override / production URL when provided
+        if: github.event_name == 'schedule' || inputs.base_url != ''
+        run: |
+          if [ -n "${{ inputs.base_url }}" ]; then
+            echo "BASE_URL=${{ inputs.base_url }}" >> "$GITHUB_ENV"
+          else
+            echo "BASE_URL=https://skylerkaufman.com" >> "$GITHUB_ENV"
+          fi
+      - name: Playwright mobile projects
+        run: >
+          npx playwright test
+          --project=mobile-iphone
+          --project=mobile-pixel
+          --project=mobile-ipad
+          --project=mobile-iphone-landscape
+          --project=mobile-360
+          --project=mobile-390
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

@@ -37,6 +37,9 @@ body {
   text-align: center;
   padding: 2rem 1.5rem;
   max-width: 28rem;
+  width: min(100%, 28rem);
+  /* Soft veil so drifting planets don't wash out copy */
+  text-shadow: 0 0 40px rgba(12, 12, 14, 0.85), 0 2px 24px rgba(12, 12, 14, 0.6);
 }
 
 .eyebrow {
@@ -54,7 +57,6 @@ h1 {
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  text-shadow: 0 0 40px rgba(12, 12, 14, 0.85), 0 2px 24px rgba(12, 12, 14, 0.6);
 }
 
 .lede {
@@ -72,31 +74,107 @@ h1 {
 }
 
 .planet-guide li {
-  margin: 0.42rem 0;
-  font-size: 0.9rem;
-  line-height: 1.45;
-  color: var(--muted);
+  margin: 0;
 }
 
 .planet-guide a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.15rem;
+  min-height: 44px;
+  padding: 0.35rem 0.5rem;
+  margin: 0 -0.5rem;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 6px;
+  line-height: 1.35;
+  font-size: 0.95rem;
+}
+
+.planet-guide__name {
   color: var(--accent);
   font-weight: 600;
-  text-decoration: none;
 }
 
 .planet-guide a:hover,
 .planet-guide a:focus-visible {
+  background: rgba(196, 165, 116, 0.08);
+}
+
+.planet-guide a:hover .planet-guide__name,
+.planet-guide a:focus-visible .planet-guide__name {
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
 
 .planet-guide a:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 2px;
+  outline-offset: 2px;
 }
 
 .planet-guide__hint {
+  color: var(--muted);
   font-weight: 400;
   opacity: 0.95;
+}
+
+/* Short / landscape phones: keep copy readable, allow scroll, tighten chrome */
+@media (max-height: 500px) {
+  body {
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  .wrap {
+    padding: 0.85rem 1.25rem 1rem;
+    margin-block: auto;
+  }
+
+  .eyebrow {
+    margin-bottom: 0.35rem;
+  }
+
+  h1 {
+    margin-bottom: 0.4rem;
+    font-size: clamp(1.65rem, 5.5vw, 2.25rem);
+  }
+
+  .lede {
+    font-size: 0.95rem;
+  }
+
+  .planet-guide {
+    margin-top: 0.55rem;
+  }
+
+  .planet-guide a {
+    min-height: 44px;
+    padding-block: 0.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .wrap {
+    padding-inline: 1rem;
+  }
+
+  .planet-guide a {
+    padding-inline: 0.4rem;
+    margin-inline: -0.4rem;
+  }
+}
+
+/* Narrow tall phones: park copy toward the top so planets keep a clear lower sky. */
+@media (max-width: 520px) and (min-height: 501px) {
+  body {
+    align-items: flex-start;
+  }
+
+  .wrap {
+    padding-top: 1.35rem;
+    padding-bottom: 8.5rem;
+    margin-inline: auto;
+  }
 }
