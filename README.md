@@ -3,10 +3,11 @@
 Apex hub that routes to project subdomains:
 
 - [volleyball.skylerkaufman.com](https://volleyball.skylerkaufman.com/) — achievements & results
-- [health.skylerkaufman.com](https://health.skylerkaufman.com/)
-- [travel.skylerkaufman.com](https://travel.skylerkaufman.com/)
-- [books.skylerkaufman.com](https://books.skylerkaufman.com/)
-- [career.skylerkaufman.com](https://career.skylerkaufman.com/)
+- [health.skylerkaufman.com](https://health.skylerkaufman.com/) — metrics dashboard
+- [travel.skylerkaufman.com](https://travel.skylerkaufman.com/) — year on a map
+- [books.skylerkaufman.com](https://books.skylerkaufman.com/) — Goodreads library
+- [career.skylerkaufman.com](https://career.skylerkaufman.com/) — GitHub timeline
+- [family.skylerkaufman.com](https://family.skylerkaufman.com/) — daily family photo
 
 Analytics tools at `volleyball-analytics.skylerkaufman.com` remain deployed and reachable by direct URL / legacy redirects, but stay intentionally unlisted from the landing page.
 
