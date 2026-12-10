@@ -8,5 +8,6 @@ This repo is the **apex hub** only: static landing page + Vercel redirects.
 - Travel: `../timeline-year` → `travel.skylerkaufman.com`
 - Books: `../books` / https://github.com/skykauf/books → `books.skylerkaufman.com`
 - Career: `../skyler-career` / https://github.com/skykauf/skyler-career → `career.skylerkaufman.com`
+- Writing: `../skyler-writing` / https://github.com/skykauf/skyler-writing → `writing.skylerkaufman.com`
 
 Do not re-add volleyball APIs or FIVB pipelines here.

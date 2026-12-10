@@ -7,6 +7,7 @@ Apex hub that routes to project subdomains:
 - [books.skylerkaufman.com](https://books.skylerkaufman.com/) — Goodreads library
 - [volleyball.skylerkaufman.com](https://volleyball.skylerkaufman.com/) — achievements & results
 - [career.skylerkaufman.com](https://career.skylerkaufman.com/) — GitHub timeline
+- [writing.skylerkaufman.com](https://writing.skylerkaufman.com/) — school essays
 
 Analytics tools at `volleyball-analytics.skylerkaufman.com` remain deployed and reachable by direct URL / legacy redirects, but stay intentionally unlisted from the landing page. `family.skylerkaufman.com` is likewise deployed but currently unlinked from the homepage.
 
