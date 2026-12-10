@@ -3,6 +3,11 @@
   "private": true,
   "description": "Apex hub for skylerkaufman.com — links out to project subdomains",
   "scripts": {
-    "start": "npx --yes serve -l 3000 ."
+    "start": "npx --yes serve -l 3000 .",
+    "test:mobile": "playwright test",
+    "test:mobile:smoke": "playwright test --project=mobile-360 --project=mobile-390 --project=mobile-iphone-landscape"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
   }
 }
