@@ -137,40 +137,42 @@
     const landscape = w > h && short;
     const driftScale = short ? 0.35 : 1;
 
+    /* Project planet order matches the planet-guide list:
+       Health → Travel → Books → Volleyball → Career. */
     const layout = landscape
       ? {
           decorA: { relX: 0.07, relY: 0.22, r: 0.055 },
-          volleyball: { relX: 0.93, relY: 0.2, r: 0.04 },
           health: { relX: 0.08, relY: 0.72, r: 0.032 },
           travel: { relX: 0.92, relY: 0.55, r: 0.03 },
           books: { relX: 0.1, relY: 0.9, r: 0.026 },
+          volleyball: { relX: 0.93, relY: 0.2, r: 0.04 },
           career: { relX: 0.9, relY: 0.85, r: 0.028 },
         }
       : short
         ? {
             decorA: { relX: 0.08, relY: 0.16, r: small ? 0.05 : 0.06 },
-            volleyball: { relX: 0.9, relY: 0.14, r: small ? 0.038 : 0.045 },
             health: { relX: 0.12, relY: 0.78, r: small ? 0.032 : 0.038 },
             travel: { relX: 0.88, relY: 0.42, r: small ? 0.03 : 0.034 },
             books: { relX: 0.22, relY: 0.9, r: small ? 0.026 : 0.028 },
+            volleyball: { relX: 0.9, relY: 0.14, r: small ? 0.038 : 0.045 },
             career: { relX: 0.86, relY: 0.82, r: small ? 0.028 : 0.032 },
           }
         : small
           ? {
               /* Narrow portrait: decor up top; project planets across the lower sky under the guide. */
               decorA: { relX: 0.1, relY: 0.12, r: 0.055 },
-              volleyball: { relX: 0.88, relY: 0.14, r: 0.04 },
               health: { relX: 0.16, relY: 0.78, r: 0.036 },
               travel: { relX: 0.82, relY: 0.72, r: 0.032 },
               books: { relX: 0.38, relY: 0.88, r: 0.028 },
+              volleyball: { relX: 0.88, relY: 0.14, r: 0.04 },
               career: { relX: 0.72, relY: 0.86, r: 0.03 },
             }
           : {
               decorA: { relX: 0.1, relY: 0.2, r: 0.072 },
-              volleyball: { relX: 0.88, relY: 0.28, r: 0.055 },
               health: { relX: 0.18, relY: 0.68, r: 0.046 },
               travel: { relX: 0.62, relY: 0.22, r: 0.04 },
               books: { relX: 0.32, relY: 0.72, r: 0.028 },
+              volleyball: { relX: 0.88, relY: 0.28, r: 0.055 },
               career: { relX: 0.82, relY: 0.7, r: 0.036 },
             };
 
@@ -184,20 +186,6 @@
       core: [120, 90, 140],
       edge: [55, 38, 72],
       rim: [180, 160, 210],
-    });
-    planets.push({
-      relX: layout.volleyball.relX,
-      relY: layout.volleyball.relY,
-      r: s * layout.volleyball.r,
-      drift: s * 0.009 * driftScale,
-      phase: 4.1,
-      ring: true,
-      tilt: 0.42,
-      core: [70, 95, 118],
-      edge: [28, 42, 52],
-      rim: [130, 165, 188],
-      href: "https://volleyball.skylerkaufman.com/",
-      label: "Volleyball",
     });
     planets.push({
       relX: layout.health.relX,
@@ -237,6 +225,20 @@
       rim: [210, 175, 130],
       href: "https://books.skylerkaufman.com/",
       label: "Books",
+    });
+    planets.push({
+      relX: layout.volleyball.relX,
+      relY: layout.volleyball.relY,
+      r: s * layout.volleyball.r,
+      drift: s * 0.009 * driftScale,
+      phase: 4.1,
+      ring: true,
+      tilt: 0.42,
+      core: [70, 95, 118],
+      edge: [28, 42, 52],
+      rim: [130, 165, 188],
+      href: "https://volleyball.skylerkaufman.com/",
+      label: "Volleyball",
     });
     planets.push({
       relX: layout.career.relX,

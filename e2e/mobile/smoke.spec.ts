@@ -10,13 +10,21 @@ const PATHS = (process.env.MOBILE_PATHS || "/")
   .map((s) => s.trim())
   .filter(Boolean);
 
+/** Guide + canvas planet order (Family stays deployed but unlinked). */
 const EXPECTED_LINKS = [
-  "Volleyball",
   "Health",
   "Travel",
   "Books",
+  "Volleyball",
   "Career",
-  "Family",
+] as const;
+
+const EXPECTED_HREFS = [
+  "https://health.skylerkaufman.com/",
+  "https://travel.skylerkaufman.com/",
+  "https://books.skylerkaufman.com/",
+  "https://volleyball.skylerkaufman.com/",
+  "https://career.skylerkaufman.com/",
 ] as const;
 
 for (const path of PATHS) {
@@ -38,13 +46,19 @@ for (const path of PATHS) {
       await assertNoHorizontalOverflow(page);
     });
 
-    test("brand and hub links visible", async ({ page }) => {
+    test("brand and hub links visible in order", async ({ page }) => {
       await expect(page.getByRole("heading", { name: "SkylerKaufman.com" })).toBeVisible();
-      for (const name of EXPECTED_LINKS) {
-        await expect(
-          page.locator(".planet-guide a").filter({ hasText: name }),
-        ).toBeVisible();
+      const links = page.locator(".planet-guide a");
+      await expect(links).toHaveCount(EXPECTED_LINKS.length);
+      await expect(page.locator(".planet-guide__name")).toHaveText([
+        ...EXPECTED_LINKS,
+      ]);
+      for (let i = 0; i < EXPECTED_HREFS.length; i++) {
+        await expect(links.nth(i)).toHaveAttribute("href", EXPECTED_HREFS[i]);
       }
+      await expect(
+        page.locator(`a[href="https://family.skylerkaufman.com/"]`),
+      ).toHaveCount(0);
       // Achievements live on volleyball.*; analytics subdomain stays unlisted
       await expect(
         page.locator(`a[href="https://volleyball.skylerkaufman.com/"]`),
