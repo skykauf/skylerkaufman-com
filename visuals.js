@@ -196,7 +196,7 @@
       core: [70, 95, 118],
       edge: [28, 42, 52],
       rim: [130, 165, 188],
-      href: "https://skyler-volleyball.skylerkaufman.com/",
+      href: "https://volleyball.skylerkaufman.com/",
       label: "Volleyball",
     });
     planets.push({

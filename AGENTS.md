@@ -2,8 +2,8 @@
 
 This repo is the **apex hub** only: static landing page + Vercel redirects.
 
-- Volleyball (achievements): `../skyler-volleyball` / https://github.com/skykauf/skyler-volleyball → `skyler-volleyball.skylerkaufman.com`
-- Volleyball analytics tools: `../volleyball` / https://github.com/skykauf/volleyball → `volleyball.skylerkaufman.com` (deployed; intentionally unlisted from the homepage)
+- Volleyball (achievements): `../skyler-volleyball` / https://github.com/skykauf/skyler-volleyball → `volleyball.skylerkaufman.com` (legacy alias `skyler-volleyball.skylerkaufman.com`)
+- Volleyball analytics tools: `../volleyball` / https://github.com/skykauf/volleyball → `volleyball-analytics.skylerkaufman.com` (deployed; intentionally unlisted from the homepage)
 - Health: `../health-dashboard` → `health.skylerkaufman.com`
 - Travel: `../timeline-year` → `travel.skylerkaufman.com`
 - Books: `../books` / https://github.com/skykauf/books → `books.skylerkaufman.com`

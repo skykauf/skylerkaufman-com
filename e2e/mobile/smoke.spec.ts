@@ -45,9 +45,15 @@ for (const path of PATHS) {
           page.locator(".planet-guide a").filter({ hasText: name }),
         ).toBeVisible();
       }
-      // Analytics volleyball stays unlisted
+      // Achievements live on volleyball.*; analytics subdomain stays unlisted
       await expect(
         page.locator(`a[href="https://volleyball.skylerkaufman.com/"]`),
+      ).toHaveCount(1);
+      await expect(
+        page.locator(`a[href="https://volleyball-analytics.skylerkaufman.com/"]`),
+      ).toHaveCount(0);
+      await expect(
+        page.locator(`a[href="https://skyler-volleyball.skylerkaufman.com/"]`),
       ).toHaveCount(0);
     });
 
