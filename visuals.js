@@ -138,7 +138,7 @@
     const driftScale = short ? 0.35 : 1;
 
     /* Project planet order matches the planet-guide list:
-       Health → Travel → Books → Volleyball → Career → Writing. */
+       Health → Travel → Books → Volleyball → Career → Writing → Finance. */
     const layout = landscape
       ? {
           decorA: { relX: 0.07, relY: 0.22, r: 0.055 },
@@ -148,6 +148,7 @@
           volleyball: { relX: 0.93, relY: 0.2, r: 0.04 },
           career: { relX: 0.9, relY: 0.85, r: 0.028 },
           writing: { relX: 0.06, relY: 0.48, r: 0.024 },
+          finance: { relX: 0.93, relY: 0.38, r: 0.025 },
         }
       : short
         ? {
@@ -158,6 +159,7 @@
             volleyball: { relX: 0.9, relY: 0.14, r: small ? 0.038 : 0.045 },
             career: { relX: 0.86, relY: 0.82, r: small ? 0.028 : 0.032 },
             writing: { relX: 0.1, relY: 0.48, r: small ? 0.024 : 0.026 },
+            finance: { relX: 0.88, relY: 0.63, r: small ? 0.024 : 0.026 },
           }
         : small
           ? {
@@ -169,6 +171,7 @@
               volleyball: { relX: 0.88, relY: 0.14, r: 0.04 },
               career: { relX: 0.72, relY: 0.86, r: 0.03 },
               writing: { relX: 0.55, relY: 0.78, r: 0.026 },
+              finance: { relX: 0.15, relY: 0.91, r: 0.025 },
             }
           : {
               decorA: { relX: 0.1, relY: 0.2, r: 0.072 },
@@ -178,6 +181,7 @@
               volleyball: { relX: 0.88, relY: 0.28, r: 0.055 },
               career: { relX: 0.82, relY: 0.7, r: 0.036 },
               writing: { relX: 0.52, relY: 0.78, r: 0.03 },
+              finance: { relX: 0.88, relY: 0.5, r: 0.032 },
             };
 
     planets.push({
@@ -269,6 +273,19 @@
       rim: [220, 205, 170],
       href: "https://writing.skylerkaufman.com/",
       label: "Writing",
+    });
+    planets.push({
+      relX: layout.finance.relX,
+      relY: layout.finance.relY,
+      r: s * layout.finance.r,
+      drift: s * 0.008 * driftScale,
+      phase: 4.7,
+      ring: false,
+      core: [112, 142, 92],
+      edge: [48, 66, 38],
+      rim: [176, 206, 152],
+      href: "https://finance.skylerkaufman.com/",
+      label: "Finance",
     });
   }
 
