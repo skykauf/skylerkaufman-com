@@ -194,6 +194,19 @@
       href: "https://books.skylerkaufman.com/",
       label: "Books",
     });
+    planets.push({
+      relX: small ? 0.88 : 0.82,
+      relY: small ? 0.72 : 0.7,
+      r: s * (small ? 0.032 : 0.036),
+      drift: s * 0.009,
+      phase: 2.4,
+      ring: false,
+      core: [70, 130, 125],
+      edge: [28, 62, 58],
+      rim: [140, 205, 195],
+      href: "https://career.skylerkaufman.com/",
+      label: "Career",
+    });
   }
 
   function planetCenter(p, t) {
