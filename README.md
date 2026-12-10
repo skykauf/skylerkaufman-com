@@ -2,9 +2,10 @@
 
 Apex hub that routes to project subdomains:
 
-- [volleyball.skylerkaufman.com](https://volleyball.skylerkaufman.com/)
 - [health.skylerkaufman.com](https://health.skylerkaufman.com/)
 - [travel.skylerkaufman.com](https://travel.skylerkaufman.com/)
+
+`volleyball.skylerkaufman.com` remains deployed and reachable by direct URL / legacy redirects, but is intentionally unlisted from the landing page for now.
 
 Deployed as Vercel project **skylerkaufman-hub** (`www` + apex → www).
 
