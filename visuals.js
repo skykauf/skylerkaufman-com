@@ -181,19 +181,19 @@
       href: "https://travel.skylerkaufman.com/",
       label: "Travel",
     });
-    if (!small) {
-      planets.push({
-        relX: 0.32,
-        relY: 0.72,
-        r: s * 0.028,
-        drift: s * 0.008,
-        phase: 5.2,
-        ring: false,
-        core: [90, 110, 130],
-        edge: [40, 52, 68],
-        rim: [150, 175, 195],
-      });
-    }
+    planets.push({
+      relX: small ? 0.55 : 0.32,
+      relY: small ? 0.78 : 0.72,
+      r: s * (small ? 0.03 : 0.028),
+      drift: s * 0.008,
+      phase: 5.2,
+      ring: false,
+      core: [140, 105, 70],
+      edge: [72, 48, 32],
+      rim: [210, 175, 130],
+      href: "https://books.skylerkaufman.com/",
+      label: "Books",
+    });
   }
 
   function planetCenter(p, t) {
