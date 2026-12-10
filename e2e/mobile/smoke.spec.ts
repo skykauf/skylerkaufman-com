@@ -17,6 +17,7 @@ const EXPECTED_LINKS = [
   "Books",
   "Volleyball",
   "Career",
+  "Writing",
 ] as const;
 
 const EXPECTED_HREFS = [
@@ -25,6 +26,7 @@ const EXPECTED_HREFS = [
   "https://books.skylerkaufman.com/",
   "https://volleyball.skylerkaufman.com/",
   "https://career.skylerkaufman.com/",
+  "https://writing.skylerkaufman.com/",
 ] as const;
 
 for (const path of PATHS) {
