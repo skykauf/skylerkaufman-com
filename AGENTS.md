@@ -2,7 +2,7 @@
 
 This repo is the **apex hub** only: static landing page + Vercel redirects.
 
-- Volleyball app: `../volleyball` / https://github.com/skykauf/volleyball → `volleyball.skylerkaufman.com`
+- Volleyball app: `../volleyball` / https://github.com/skykauf/volleyball → `volleyball.skylerkaufman.com` (deployed; intentionally unlisted from the homepage for now)
 - Health: `../health-dashboard` → `health.skylerkaufman.com`
 - Travel: `../timeline-year` → `travel.skylerkaufman.com`
 
