@@ -1,21 +1,26 @@
 /* Home planet — links subpages back to https://skylerkaufman.com/
-   Drop-in snippet: see /cursor/stores/self/docs/home-planet.md (or bo-preview). */
+   Drop-in snippet: see Project docs home-planet.md */
 
 .home-planet {
-  --home-planet-hit: 44px;
-  --home-planet-visual: 40px;
+  --home-planet-visual: 80px;
   --home-planet-accent: 196, 165, 116;
   --home-planet-rim: 210, 175, 130;
+  --home-planet-label: 244, 228, 196;
   position: fixed;
   top: max(10px, env(safe-area-inset-top, 0px));
   left: max(10px, env(safe-area-inset-left, 0px));
   z-index: 2147483000;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  width: var(--home-planet-hit);
-  height: var(--home-planet-hit);
-  border-radius: 50%;
+  justify-content: flex-start;
+  gap: 0.28rem;
+  box-sizing: border-box;
+  width: max(var(--home-planet-visual), 44px);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 18px;
   text-decoration: none;
   color: inherit;
   -webkit-tap-highlight-color: transparent;
@@ -23,6 +28,7 @@
 
 .home-planet__orb {
   display: block;
+  flex: 0 0 auto;
   width: var(--home-planet-visual);
   height: var(--home-planet-visual);
   border-radius: 50%;
@@ -32,13 +38,29 @@
   background-position: center;
   box-shadow:
     0 0 0 1px rgba(var(--home-planet-accent), 0.42),
-    0 0 18px rgba(var(--home-planet-rim), 0.28),
-    0 4px 16px rgba(0, 0, 0, 0.55),
-    inset 0 -6px 14px rgba(0, 0, 0, 0.35),
-    inset 2px 2px 8px rgba(255, 255, 255, 0.12);
+    0 0 22px rgba(var(--home-planet-rim), 0.32),
+    0 6px 20px rgba(0, 0, 0, 0.55),
+    inset 0 -8px 16px rgba(0, 0, 0, 0.35),
+    inset 2px 2px 10px rgba(255, 255, 255, 0.12);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
+}
+
+.home-planet__label {
+  display: block;
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-transform: none;
+  color: rgb(var(--home-planet-label));
+  background: rgba(12, 10, 8, 0.72);
+  border-radius: 999px;
+  padding: 0.18rem 0.42rem;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
 }
 
 .home-planet:hover .home-planet__orb,
@@ -46,10 +68,16 @@
   transform: scale(1.06);
   box-shadow:
     0 0 0 1.5px rgba(var(--home-planet-accent), 0.55),
-    0 0 26px rgba(var(--home-planet-accent), 0.35),
-    0 6px 22px rgba(0, 0, 0, 0.6),
-    inset 0 -6px 14px rgba(0, 0, 0, 0.35),
-    inset 2px 2px 10px rgba(255, 255, 255, 0.16);
+    0 0 30px rgba(var(--home-planet-accent), 0.4),
+    0 8px 24px rgba(0, 0, 0, 0.6),
+    inset 0 -8px 16px rgba(0, 0, 0, 0.35),
+    inset 2px 2px 12px rgba(255, 255, 255, 0.16);
+}
+
+.home-planet:hover .home-planet__label,
+.home-planet:focus-visible .home-planet__label {
+  color: #fff6e8;
+  background: rgba(12, 10, 8, 0.84);
 }
 
 .home-planet:focus {
@@ -58,7 +86,24 @@
 
 .home-planet:focus-visible {
   outline: 2px solid rgba(var(--home-planet-accent), 0.95);
-  outline-offset: 3px;
+  outline-offset: 4px;
+}
+
+@media (max-width: 720px) {
+  .home-planet {
+    --home-planet-visual: 64px;
+  }
+
+  .home-planet__label {
+    font-size: 0.68rem;
+    padding: 0.16rem 0.38rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-planet {
+    --home-planet-visual: 60px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
