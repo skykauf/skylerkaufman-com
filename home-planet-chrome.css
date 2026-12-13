@@ -1,0 +1,46 @@
+/* Companion rules — load after home-planet.css */
+body.has-home-planet
+  :is(
+    main.page-with-home-planet,
+    header.hero,
+    header.page-header,
+    .topbar,
+    .site > main,
+    main.site
+  ) {
+  padding-left: max(6.75rem, calc(5.75rem + env(safe-area-inset-left, 0px)));
+}
+
+body.has-home-planet header.hero,
+body.has-home-planet header.hero > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 720px) {
+  body.has-home-planet
+    :is(
+      main.page-with-home-planet,
+      header.hero,
+      header.page-header,
+      .topbar,
+      .site > main,
+      main.site
+    ) {
+    padding-left: max(5.5rem, calc(4.75rem + env(safe-area-inset-left, 0px)));
+  }
+}
+
+@media (max-width: 380px) {
+  body.has-home-planet
+    :is(
+      main.page-with-home-planet,
+      header.hero,
+      header.page-header,
+      .topbar,
+      .site > main,
+      main.site
+    ) {
+    padding-left: max(4.5rem, calc(3.75rem + env(safe-area-inset-left, 0px)));
+  }
+}
