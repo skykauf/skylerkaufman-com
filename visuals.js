@@ -168,7 +168,7 @@
               health: { relX: 0.16, relY: 0.78, r: 0.036 },
               travel: { relX: 0.82, relY: 0.72, r: 0.032 },
               books: { relX: 0.38, relY: 0.88, r: 0.028 },
-              volleyball: { relX: 0.88, relY: 0.14, r: 0.04 },
+              volleyball: { relX: 0.9, relY: 0.11, r: 0.038 },
               career: { relX: 0.72, relY: 0.86, r: 0.03 },
               writing: { relX: 0.55, relY: 0.78, r: 0.026 },
               finance: { relX: 0.15, relY: 0.91, r: 0.025 },
@@ -287,6 +287,8 @@
       href: "https://finance.skylerkaufman.com/",
       label: "Finance",
     });
+
+    adjustPlanetsForOcclusion();
   }
 
   function planetCenter(p, t) {
@@ -294,6 +296,143 @@
     const ox = Math.sin(time + p.phase) * p.drift;
     const oy = Math.cos(time * 0.85 + p.phase * 0.7) * p.drift * 0.6;
     return { cx: p.relX * w + ox, cy: p.relY * h + oy };
+  }
+
+  const MIN_PLANET_OUTSIDE_PX = 44;
+
+  function pointInRect(px, py, rect) {
+    return (
+      px >= rect.left &&
+      px <= rect.right &&
+      py >= rect.top &&
+      py <= rect.bottom
+    );
+  }
+
+  function distPointToRect(px, py, rect) {
+    const dx = Math.max(rect.left - px, 0, px - rect.right);
+    const dy = Math.max(rect.top - py, 0, py - rect.bottom);
+    return Math.hypot(dx, dy);
+  }
+
+  /** Max distance from copy bounds for on-disk pixels outside the wrap (clickable sky). */
+  function planetOutsideExtent(cx, cy, r, rect) {
+    let maxOutside = 0;
+    const steps = 64;
+    for (let i = 0; i < steps; i++) {
+      const a = (i / steps) * Math.PI * 2;
+      for (const frac of [1, 0.75, 0.5, 0.35]) {
+        const px = cx + Math.cos(a) * r * frac;
+        const py = cy + Math.sin(a) * r * frac;
+        if (pointInRect(px, py, rect)) continue;
+        maxOutside = Math.max(maxOutside, distPointToRect(px, py, rect));
+      }
+    }
+    return maxOutside;
+  }
+
+  function escapeDirFromWrap(cx, cy, rect) {
+    if (pointInRect(cx, cy, rect)) {
+      const dLeft = cx - rect.left;
+      const dRight = rect.right - cx;
+      const dTop = cy - rect.top;
+      const dBottom = rect.bottom - cy;
+      const min = Math.min(dLeft, dRight, dTop, dBottom);
+      if (min === dLeft) return { dirX: -1, dirY: 0 };
+      if (min === dRight) return { dirX: 1, dirY: 0 };
+      if (min === dTop) return { dirX: 0, dirY: -1 };
+      return { dirX: 0, dirY: 1 };
+    }
+    const rcx = (rect.left + rect.right) * 0.5;
+    const rcy = (rect.top + rect.bottom) * 0.5;
+    let dirX = cx - rcx;
+    let dirY = cy - rcy;
+    let len = Math.hypot(dirX, dirY);
+    if (len < 1) {
+      dirX = cx - w * 0.5;
+      dirY = cy - h * 0.5;
+      len = Math.hypot(dirX, dirY) || 1;
+    }
+    return { dirX: dirX / len, dirY: dirY / len };
+  }
+
+  function getCopyOcclusionRect() {
+    const nodes = document.querySelectorAll(
+      "main.wrap .eyebrow, main.wrap h1, main.wrap .lede, main.wrap .planet-guide"
+    );
+    if (!nodes.length) {
+      const wrap = document.querySelector("main.wrap");
+      return wrap ? wrap.getBoundingClientRect() : null;
+    }
+    let left = Infinity;
+    let top = Infinity;
+    let right = -Infinity;
+    let bottom = -Infinity;
+    nodes.forEach((el) => {
+      const b = el.getBoundingClientRect();
+      if (b.width < 1 && b.height < 1) return;
+      left = Math.min(left, b.left);
+      top = Math.min(top, b.top);
+      right = Math.max(right, b.right);
+      bottom = Math.max(bottom, b.bottom);
+    });
+    const pad = 6;
+    return {
+      left: left - pad,
+      top: top - pad,
+      right: right + pad,
+      bottom: bottom + pad,
+    };
+  }
+
+  function adjustPlanetsForOcclusion() {
+    const rect = getCopyOcclusionRect();
+    if (!rect || !planets.length) return;
+    const margin = 0.035;
+    const baseStep = Math.min(w, h) * 0.014;
+
+    for (const p of planets) {
+      if (!p.href) continue;
+
+      const originX = p.relX;
+      const originY = p.relY;
+      let { cx, cy } = planetCenter(p, 0);
+      let bestExtent = planetOutsideExtent(cx, cy, p.r, rect);
+      let bestX = p.relX;
+      let bestY = p.relY;
+
+      const tryDirs = [];
+      tryDirs.push(escapeDirFromWrap(cx, cy, rect));
+      for (const a of [0, Math.PI / 4, Math.PI / 2, (3 * Math.PI) / 4, Math.PI]) {
+        tryDirs.push({ dirX: Math.cos(a), dirY: Math.sin(a) });
+      }
+
+      for (const { dirX, dirY } of tryDirs) {
+        p.relX = originX;
+        p.relY = originY;
+
+        for (let n = 0; n < 120; n++) {
+          const step = baseStep * (1 + Math.floor(n / 40) * 0.35);
+          p.relX += (dirX * step) / w;
+          p.relY += (dirY * step) / h;
+          p.relX = Math.min(1 - margin, Math.max(margin, p.relX));
+          p.relY = Math.min(1 - margin, Math.max(margin, p.relY));
+          ({ cx, cy } = planetCenter(p, 0));
+          const ext = planetOutsideExtent(cx, cy, p.r, rect);
+          if (ext > bestExtent) {
+            bestExtent = ext;
+            bestX = p.relX;
+            bestY = p.relY;
+          }
+          if (ext >= MIN_PLANET_OUTSIDE_PX) break;
+        }
+
+        if (bestExtent >= MIN_PLANET_OUTSIDE_PX) break;
+      }
+
+      p.relX = bestX;
+      p.relY = bestY;
+    }
   }
 
   function projectPlanetAt(clientX, clientY) {
@@ -628,4 +767,35 @@
     if (document.hidden) stopLoop();
     else startLoop();
   });
+
+  window.__hubCosmicTestApi = {
+    getProjectPlanets(t = 0) {
+      return planets
+        .filter((p) => p.href)
+        .map((p) => {
+          const { cx, cy } = planetCenter(p, t);
+          return {
+            label: p.label,
+            href: p.href,
+            cx,
+            cy,
+            r: p.r,
+            hitR: p.r * 1.38,
+          };
+        });
+    },
+    getWrapRect() {
+      const r = getCopyOcclusionRect();
+      if (!r) return null;
+      return {
+        left: r.left,
+        top: r.top,
+        right: r.right,
+        bottom: r.bottom,
+        width: r.right - r.left,
+        height: r.bottom - r.top,
+      };
+    },
+    minOutsidePx: MIN_PLANET_OUTSIDE_PX,
+  };
 })();

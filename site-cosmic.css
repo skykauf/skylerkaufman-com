@@ -12,6 +12,11 @@
   pointer-events: none;
 }
 
+/* Apex hub: sky receives pointer hits; copy/list use pointer-events in styles.css */
+body.cosmic-site:has(.planet-guide) #bg {
+  pointer-events: auto;
+}
+
 body.cosmic-site {
   background: var(--cosmic-bg);
   position: relative;

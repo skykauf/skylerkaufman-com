@@ -40,6 +40,7 @@ jobs:
       - name: Playwright mobile projects
         run: >
           npx playwright test
+          --project=hub-planets
           --project=mobile-iphone
           --project=mobile-pixel
           --project=mobile-ipad
