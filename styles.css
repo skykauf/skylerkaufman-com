@@ -40,6 +40,8 @@ body {
   width: min(100%, 28rem);
   /* Soft veil so drifting planets don't wash out copy */
   text-shadow: 0 0 40px rgba(12, 12, 14, 0.85), 0 2px 24px rgba(12, 12, 14, 0.6);
+  /* Let canvas planet clicks through copy; list links stay interactive. */
+  pointer-events: none;
 }
 
 .eyebrow {
@@ -90,6 +92,7 @@ h1 {
   border-radius: 6px;
   line-height: 1.35;
   font-size: 0.95rem;
+  pointer-events: auto;
 }
 
 .planet-guide__name {

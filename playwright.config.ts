@@ -35,19 +35,28 @@ export default defineConfig({
       },
   projects: [
     {
+      name: "hub-planets",
+      testMatch: "**/planets-clickable.spec.ts",
+      use: { ...devices["Desktop Chrome"], browserName: "chromium" },
+    },
+    {
       name: "mobile-iphone",
+      testIgnore: "**/planets-clickable.spec.ts",
       use: { ...devices["iPhone 13"], browserName: "chromium" },
     },
     {
       name: "mobile-pixel",
+      testIgnore: "**/planets-clickable.spec.ts",
       use: { ...devices["Pixel 7"], browserName: "chromium" },
     },
     {
       name: "mobile-ipad",
+      testIgnore: "**/planets-clickable.spec.ts",
       use: { ...devices["iPad Mini"], browserName: "chromium" },
     },
     {
       name: "mobile-iphone-landscape",
+      testIgnore: "**/planets-clickable.spec.ts",
       use: {
         ...devices["iPhone 13"],
         browserName: "chromium",
@@ -56,6 +65,7 @@ export default defineConfig({
     },
     {
       name: "mobile-360",
+      testIgnore: "**/planets-clickable.spec.ts",
       use: {
         ...devices["Pixel 7"],
         browserName: "chromium",
@@ -64,6 +74,7 @@ export default defineConfig({
     },
     {
       name: "mobile-390",
+      testIgnore: "**/planets-clickable.spec.ts",
       use: {
         ...devices["iPhone 13"],
         browserName: "chromium",
