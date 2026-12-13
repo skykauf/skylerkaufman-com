@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Bo home planet preview</title>
+    <link rel="stylesheet" href="/site-cosmic.css" />
+    <link rel="stylesheet" href="/home-planet.css" />
+    <style>
+      :root {
+        --fg: #e8e6e3;
+        --muted: #8a8680;
+        --accent: #c4a574;
+        --header-bg: rgba(14, 14, 18, 0.92);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body.cosmic-site {
+        margin: 0;
+        min-height: 100dvh;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: var(--fg);
+        background: var(--cosmic-bg);
+      }
+
+      .preview-shell {
+        position: relative;
+        z-index: 1;
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 1.25rem 1rem 3rem;
+      }
+
+      .preview-intro {
+        margin: 0 0 1.5rem;
+        font-size: 0.9rem;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .preview-block {
+        margin-bottom: 2.5rem;
+      }
+
+      .preview-block h2 {
+        margin: 0 0 0.75rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .viewport-frame {
+        border: 1px solid rgba(196, 165, 116, 0.22);
+        border-radius: 12px;
+        overflow: hidden;
+        background: #0a0a0c;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      }
+
+      .viewport-frame--desktop {
+        width: 100%;
+      }
+
+      .viewport-frame--mobile {
+        width: 390px;
+        max-width: 100%;
+        margin-inline: auto;
+      }
+
+      .viewport-frame--mobile-narrow {
+        width: 360px;
+      }
+
+      .mock-subpage {
+        position: relative;
+        min-height: 11rem;
+        background: linear-gradient(180deg, var(--header-bg) 0%, transparent 100%);
+      }
+
+      /* Contain planets inside mock frames (production snippet stays `position: fixed`). */
+      .viewport-frame .home-planet {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+      }
+
+      .mock-subpage__bar {
+        display: flex;
+        align-items: center;
+        min-height: 3.25rem;
+        padding: 0.65rem 1rem 0.65rem 3.75rem;
+        border-bottom: 1px solid rgba(196, 165, 116, 0.12);
+      }
+
+      .mock-subpage__title {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.35rem;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+      }
+
+      .mock-subpage__lede {
+        margin: 0;
+        padding: 1rem 1rem 1.25rem;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .options-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+      }
+
+      .option-cell {
+        position: relative;
+        border-right: 1px solid rgba(196, 165, 116, 0.1);
+      }
+
+      .option-cell:last-child {
+        border-right: none;
+      }
+
+      .option-label {
+        position: absolute;
+        top: 0.35rem;
+        right: 0.5rem;
+        z-index: 2;
+        margin: 0;
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(196, 165, 116, 0.85);
+        pointer-events: none;
+      }
+
+      .viewport-frame .options-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .viewport-frame .option-cell {
+        border-right: 1px solid rgba(196, 165, 116, 0.1);
+        border-bottom: none;
+      }
+
+      .viewport-frame .mock-subpage__title {
+        font-size: 1.05rem;
+      }
+
+      .viewport-frame--mobile-narrow .mock-subpage__bar {
+        padding-left: 3.35rem;
+      }
+    </style>
+  </head>
+  <body class="cosmic-site">
+    <canvas id="bg" aria-hidden="true"></canvas>
+  <main class="preview-shell">
+      <p class="preview-intro">
+        Internal preview only — pick Option 1 or Option 2 for the home planet rollout.
+      </p>
+
+      <section class="preview-block" aria-labelledby="desk-label">
+        <h2 id="desk-label">Desktop mock headers</h2>
+        <div class="viewport-frame viewport-frame--desktop">
+          <div class="options-row">
+            <div class="option-cell">
+              <p class="option-label">Option 1</p>
+              <div class="mock-subpage" data-option="1">
+                <a
+                  class="home-planet"
+                  href="https://skylerkaufman.com/"
+                  aria-label="Home"
+                >
+                  <span
+                    class="home-planet__orb"
+                    style="
+                      --home-planet-face: url(&quot;/bo-preview/assets/bo-option-1-face-128.webp&quot;);
+                    "
+                  ></span>
+                </a>
+                <header class="mock-subpage__bar">
+                  <h1 class="mock-subpage__title">Health dashboard</h1>
+                </header>
+                <p class="mock-subpage__lede">Sample subpage chrome — planet stays clear of the title.</p>
+              </div>
+            </div>
+            <div class="option-cell">
+              <p class="option-label">Option 2</p>
+              <div class="mock-subpage" data-option="2">
+                <a
+                  class="home-planet"
+                  href="https://skylerkaufman.com/"
+                  aria-label="Home"
+                >
+                  <span
+                    class="home-planet__orb"
+                    style="
+                      --home-planet-face: url(&quot;/bo-preview/assets/bo-option-2-face-128.webp&quot;);
+                    "
+                  ></span>
+                </a>
+                <header class="mock-subpage__bar">
+                  <h1 class="mock-subpage__title">Health dashboard</h1>
+                </header>
+                <p class="mock-subpage__lede">Sample subpage chrome — planet stays clear of the title.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="preview-block" aria-labelledby="mob390-label">
+        <h2 id="mob390-label">Mobile 390px</h2>
+        <div class="viewport-frame viewport-frame--mobile">
+          <div class="options-row">
+            <div class="option-cell">
+              <p class="option-label">Option 1</p>
+              <div class="mock-subpage">
+                <a class="home-planet" href="https://skylerkaufman.com/" aria-label="Home">
+                  <span
+                    class="home-planet__orb"
+                    style="
+                      --home-planet-face: url(&quot;/bo-preview/assets/bo-option-1-face-128.webp&quot;);
+                    "
+                  ></span>
+                </a>
+                <header class="mock-subpage__bar">
+                  <h1 class="mock-subpage__title">Travel</h1>
+                </header>
+                <p class="mock-subpage__lede">390px width — safe-area insets respected.</p>
+              </div>
+            </div>
+            <div class="option-cell">
+              <p class="option-label">Option 2</p>
+              <div class="mock-subpage">
+                <a class="home-planet" href="https://skylerkaufman.com/" aria-label="Home">
+                  <span
+                    class="home-planet__orb"
+                    style="
+                      --home-planet-face: url(&quot;/bo-preview/assets/bo-option-2-face-128.webp&quot;);
+                    "
+                  ></span>
+                </a>
+                <header class="mock-subpage__bar">
+                  <h1 class="mock-subpage__title">Travel</h1>
+                </header>
+                <p class="mock-subpage__lede">390px width — safe-area insets respected.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="preview-block" aria-labelledby="mob360-label">
+        <h2 id="mob360-label">Mobile 360px</h2>
+        <div class="viewport-frame viewport-frame--mobile viewport-frame--mobile-narrow">
+          <div class="options-row">
+            <div class="option-cell">
+              <p class="option-label">Option 1</p>
+              <div class="mock-subpage">
+                <a class="home-planet" href="https://skylerkaufman.com/" aria-label="Home">
+                  <span
+                    class="home-planet__orb"
+                    style="
+                      --home-planet-face: url(&quot;/bo-preview/assets/bo-option-1-face-128.webp&quot;);
+                    "
+                  ></span>
+                </a>
+                <header class="mock-subpage__bar">
+                  <h1 class="mock-subpage__title">Books</h1>
+                </header>
+                <p class="mock-subpage__lede">360px width.</p>
+              </div>
+            </div>
+            <div class="option-cell">
+              <p class="option-label">Option 2</p>
+              <div class="mock-subpage">
+                <a class="home-planet" href="https://skylerkaufman.com/" aria-label="Home">
+                  <span
+                    class="home-planet__orb"
+                    style="
+                      --home-planet-face: url(&quot;/bo-preview/assets/bo-option-2-face-128.webp&quot;);
+                    "
+                  ></span>
+                </a>
+                <header class="mock-subpage__bar">
+                  <h1 class="mock-subpage__title">Books</h1>
+                </header>
+                <p class="mock-subpage__lede">360px width.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="/visuals.js" defer></script>
+  </body>
+</html>
