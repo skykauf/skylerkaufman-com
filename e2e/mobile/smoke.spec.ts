@@ -18,8 +18,6 @@ const EXPECTED_LINKS = [
   "Volleyball",
   "Career",
   "Writing",
-  "Finance",
-  "Gambling",
 ] as const;
 
 const EXPECTED_HREFS = [
@@ -29,8 +27,6 @@ const EXPECTED_HREFS = [
   "https://volleyball.skylerkaufman.com/",
   "https://career.skylerkaufman.com/",
   "https://writing.skylerkaufman.com/",
-  "https://finance.skylerkaufman.com/",
-  "https://gambling.skylerkaufman.com/",
 ] as const;
 
 for (const path of PATHS) {
@@ -64,6 +60,12 @@ for (const path of PATHS) {
       }
       await expect(
         page.locator(`a[href="https://family.skylerkaufman.com/"]`),
+      ).toHaveCount(0);
+      await expect(
+        page.locator(`a[href="https://finance.skylerkaufman.com/"]`),
+      ).toHaveCount(0);
+      await expect(
+        page.locator(`a[href="https://gambling.skylerkaufman.com/"]`),
       ).toHaveCount(0);
       // Achievements live on volleyball.*; analytics subdomain stays unlisted
       await expect(
