@@ -8,6 +8,7 @@ This repo is the **apex hub** only: static landing page + Vercel redirects.
 - Travel: `../timeline-year` → `travel.skylerkaufman.com`
 - Books: `../books` / https://github.com/skykauf/books → `books.skylerkaufman.com`
 - Career: `../skyler-career` / https://github.com/skykauf/skyler-career → `career.skylerkaufman.com`
+- Education: `../skyler-education` / https://github.com/skykauf/skyler-education → `education.skylerkaufman.com`
 - Writing: `../skyler-writing` / https://github.com/skykauf/skyler-writing → `writing.skylerkaufman.com`
 - Finance: `finance.skylerkaufman.com`
 - Gambling: `gambling.skylerkaufman.com`

@@ -138,7 +138,7 @@
     const driftScale = short ? 0.35 : 1;
 
     /* Project planet order matches the planet-guide list:
-       Health → Travel → Books → Volleyball → Career → Writing → Finance.
+       Health → Travel → Books → Volleyball → Career → Education → Writing → Finance.
        Gambling is listed in the guide and has no canvas planet. */
     const layout = landscape
       ? {
@@ -148,6 +148,7 @@
           books: { relX: 0.1, relY: 0.9, r: 0.026 },
           volleyball: { relX: 0.93, relY: 0.2, r: 0.04 },
           career: { relX: 0.9, relY: 0.85, r: 0.028 },
+          education: { relX: 0.08, relY: 0.38, r: 0.024 },
           writing: { relX: 0.06, relY: 0.48, r: 0.024 },
           finance: { relX: 0.93, relY: 0.38, r: 0.025 },
         }
@@ -159,6 +160,7 @@
             books: { relX: 0.22, relY: 0.9, r: small ? 0.026 : 0.028 },
             volleyball: { relX: 0.9, relY: 0.14, r: small ? 0.038 : 0.045 },
             career: { relX: 0.86, relY: 0.82, r: small ? 0.028 : 0.032 },
+            education: { relX: 0.08, relY: 0.36, r: small ? 0.024 : 0.026 },
             writing: { relX: 0.1, relY: 0.48, r: small ? 0.024 : 0.026 },
             finance: { relX: 0.88, relY: 0.63, r: small ? 0.024 : 0.026 },
           }
@@ -166,13 +168,15 @@
           ? {
               /* Narrow portrait: decor up top; project planets across the lower sky under the guide. */
               decorA: { relX: 0.1, relY: 0.12, r: 0.055 },
-              health: { relX: 0.16, relY: 0.78, r: 0.036 },
-              travel: { relX: 0.82, relY: 0.72, r: 0.032 },
-              books: { relX: 0.38, relY: 0.88, r: 0.028 },
-              volleyball: { relX: 0.9, relY: 0.11, r: 0.038 },
-              career: { relX: 0.72, relY: 0.86, r: 0.03 },
-              writing: { relX: 0.55, relY: 0.78, r: 0.026 },
-              finance: { relX: 0.15, relY: 0.91, r: 0.025 },
+              /* 360px guide is tall; larger disks still clear 44px below the list. */
+              health: { relX: 0.16, relY: 0.78, r: 0.042 },
+              travel: { relX: 0.82, relY: 0.72, r: 0.04 },
+              books: { relX: 0.38, relY: 0.88, r: 0.038 },
+              volleyball: { relX: 0.9, relY: 0.11, r: 0.044 },
+              career: { relX: 0.72, relY: 0.86, r: 0.038 },
+              education: { relX: 0.28, relY: 0.8, r: 0.038 },
+              writing: { relX: 0.55, relY: 0.78, r: 0.038 },
+              finance: { relX: 0.15, relY: 0.91, r: 0.038 },
             }
           : {
               decorA: { relX: 0.1, relY: 0.2, r: 0.072 },
@@ -181,6 +185,7 @@
               books: { relX: 0.32, relY: 0.72, r: 0.028 },
               volleyball: { relX: 0.88, relY: 0.28, r: 0.055 },
               career: { relX: 0.82, relY: 0.7, r: 0.036 },
+              education: { relX: 0.4, relY: 0.62, r: 0.03 },
               writing: { relX: 0.52, relY: 0.78, r: 0.03 },
               finance: { relX: 0.88, relY: 0.5, r: 0.032 },
             };
@@ -261,6 +266,19 @@
       rim: [140, 205, 195],
       href: "https://career.skylerkaufman.com/",
       label: "Career",
+    });
+    planets.push({
+      relX: layout.education.relX,
+      relY: layout.education.relY,
+      r: s * layout.education.r,
+      drift: s * 0.008 * driftScale,
+      phase: 3.6,
+      ring: false,
+      core: [92, 118, 150],
+      edge: [36, 52, 78],
+      rim: [168, 196, 220],
+      href: "https://education.skylerkaufman.com/",
+      label: "Education",
     });
     planets.push({
       relX: layout.writing.relX,
