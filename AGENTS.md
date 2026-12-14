@@ -9,6 +9,7 @@ This repo is the **apex hub** only: static landing page + Vercel redirects.
 - Books: `../books` / https://github.com/skykauf/books → `books.skylerkaufman.com`
 - Career: `../skyler-career` / https://github.com/skykauf/skyler-career → `career.skylerkaufman.com`
 - Writing: `../skyler-writing` / https://github.com/skykauf/skyler-writing → `writing.skylerkaufman.com`
-- Finance / gambling: deployed at `finance.skylerkaufman.com` and `gambling.skylerkaufman.com`; unlisted from the homepage
+- Finance: `finance.skylerkaufman.com`
+- Gambling: `gambling.skylerkaufman.com`
 
 Do not re-add volleyball APIs or FIVB pipelines here.
