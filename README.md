@@ -8,8 +8,10 @@ Apex hub that routes to project subdomains:
 - [volleyball.skylerkaufman.com](https://volleyball.skylerkaufman.com/) — achievements & results
 - [career.skylerkaufman.com](https://career.skylerkaufman.com/) — GitHub timeline
 - [writing.skylerkaufman.com](https://writing.skylerkaufman.com/) — school essays
+- [finance.skylerkaufman.com](https://finance.skylerkaufman.com/) — income, spending and savings as percentages
+- [gambling.skylerkaufman.com](https://gambling.skylerkaufman.com/) — sports betting results in units
 
-Analytics tools at `volleyball-analytics.skylerkaufman.com` remain deployed and reachable by direct URL / legacy redirects, but stay intentionally unlisted from the landing page. `family.skylerkaufman.com`, `finance.skylerkaufman.com`, and `gambling.skylerkaufman.com` are likewise deployed but currently unlinked from the homepage.
+Analytics tools at `volleyball-analytics.skylerkaufman.com` remain deployed and reachable by direct URL / legacy redirects, but stay intentionally unlisted from the landing page. `family.skylerkaufman.com` is likewise deployed but currently unlinked from the homepage.
 
 Deployed as Vercel project **skylerkaufman-hub** (`www` + apex → www).
 

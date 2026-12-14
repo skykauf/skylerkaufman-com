@@ -18,6 +18,8 @@ const EXPECTED_LINKS = [
   "Volleyball",
   "Career",
   "Writing",
+  "Finance",
+  "Gambling",
 ] as const;
 
 const EXPECTED_HREFS = [
@@ -27,6 +29,8 @@ const EXPECTED_HREFS = [
   "https://volleyball.skylerkaufman.com/",
   "https://career.skylerkaufman.com/",
   "https://writing.skylerkaufman.com/",
+  "https://finance.skylerkaufman.com/",
+  "https://gambling.skylerkaufman.com/",
 ] as const;
 
 for (const path of PATHS) {
@@ -58,15 +62,25 @@ for (const path of PATHS) {
       for (let i = 0; i < EXPECTED_HREFS.length; i++) {
         await expect(links.nth(i)).toHaveAttribute("href", EXPECTED_HREFS[i]);
       }
+      await expect(page.locator(".planet-guide__hint")).toHaveText([
+        " — metrics dashboard",
+        " — year on a map",
+        " — Goodreads library",
+        " — achievements & results",
+        " — GitHub timeline",
+        " — school essays",
+        " — income, spending and savings as percentages",
+        " — sports betting results in units",
+      ]);
       await expect(
         page.locator(`a[href="https://family.skylerkaufman.com/"]`),
       ).toHaveCount(0);
       await expect(
         page.locator(`a[href="https://finance.skylerkaufman.com/"]`),
-      ).toHaveCount(0);
+      ).toHaveCount(1);
       await expect(
         page.locator(`a[href="https://gambling.skylerkaufman.com/"]`),
-      ).toHaveCount(0);
+      ).toHaveCount(1);
       // Achievements live on volleyball.*; analytics subdomain stays unlisted
       await expect(
         page.locator(`a[href="https://volleyball.skylerkaufman.com/"]`),
