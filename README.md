@@ -7,7 +7,7 @@ Apex hub that routes to project subdomains:
 - [books.skylerkaufman.com](https://books.skylerkaufman.com/) — Goodreads library
 - [volleyball.skylerkaufman.com](https://volleyball.skylerkaufman.com/) — achievements & results
 - [career.skylerkaufman.com](https://career.skylerkaufman.com/) — GitHub timeline
-- [education.skylerkaufman.com](https://education.skylerkaufman.com/) — mit coursework by term
+- [education.skylerkaufman.com](https://education.skylerkaufman.com/) — high school and mit
 - [writing.skylerkaufman.com](https://writing.skylerkaufman.com/) — school essays
 - [finance.skylerkaufman.com](https://finance.skylerkaufman.com/) — income, spending and savings as percentages
 - [gambling.skylerkaufman.com](https://gambling.skylerkaufman.com/) — sports betting results in units

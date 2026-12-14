@@ -70,7 +70,7 @@ for (const path of PATHS) {
         " — Goodreads library",
         " — achievements & results",
         " — GitHub timeline",
-        " — mit coursework by term",
+        " — high school and mit",
         " — school essays",
         " — income, spending and savings as percentages",
         " — sports betting results in units",
