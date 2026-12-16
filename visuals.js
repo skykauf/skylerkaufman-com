@@ -35,6 +35,13 @@
   const planets = [];
   const meteors = [];
 
+  const boImage = new Image();
+  boImage.decoding = "async";
+  boImage.addEventListener("load", () => {
+    if (reduced) redrawStaticScene();
+  });
+  boImage.src = "/bo-face-256.webp";
+
   const ACCENT = { r: 196, g: 165, b: 116 };
   const LINE_DIST = 118;
   const LINE_DIST_SQ = LINE_DIST * LINE_DIST;
@@ -139,7 +146,7 @@
 
     /* Project planet order matches the planet-guide list:
        Health → Travel → Books → Volleyball → Career → Education → Writing → Finance.
-       Gambling is listed in the guide and has no canvas planet. */
+       Gambling is listed in the guide and has no canvas planet. decorA is Bo (photo, label only). */
     const layout = landscape
       ? {
           decorA: { relX: 0.07, relY: 0.22, r: 0.055 },
@@ -167,7 +174,7 @@
         : small
           ? {
               /* Narrow portrait: decor up top; project planets across the lower sky under the guide. */
-              decorA: { relX: 0.1, relY: 0.12, r: 0.055 },
+              decorA: { relX: 0.08, relY: 0.03, r: 0.056 },
               /* 360px guide is tall; larger disks still clear 44px below the list. */
               health: { relX: 0.16, relY: 0.78, r: 0.042 },
               travel: { relX: 0.82, relY: 0.72, r: 0.04 },
@@ -179,7 +186,7 @@
               finance: { relX: 0.15, relY: 0.91, r: 0.038 },
             }
           : {
-              decorA: { relX: 0.1, relY: 0.2, r: 0.072 },
+              decorA: { relX: 0.1, relY: 0.2, r: 0.085 },
               health: { relX: 0.18, relY: 0.68, r: 0.046 },
               travel: { relX: 0.62, relY: 0.22, r: 0.04 },
               books: { relX: 0.32, relY: 0.72, r: 0.028 },
@@ -200,6 +207,8 @@
       core: [120, 90, 140],
       edge: [55, 38, 72],
       rim: [180, 160, 210],
+      label: "Bo",
+      image: boImage,
     });
     planets.push({
       relX: layout.health.relX,
@@ -503,6 +512,33 @@
       ctx.beginPath();
       ctx.arc(cx, cy, p.r, 0, Math.PI * 2);
       ctx.fill();
+
+      if (p.image && p.image.complete && p.image.naturalWidth) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, p.r, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(p.image, cx - p.r, cy - p.r, p.r * 2, p.r * 2);
+        const shade = ctx.createRadialGradient(
+          cx - p.r * 0.35,
+          cy - p.r * 0.35,
+          p.r * 0.2,
+          cx,
+          cy,
+          p.r
+        );
+        shade.addColorStop(0, "rgba(255,255,255,0.1)");
+        shade.addColorStop(0.6, "rgba(0,0,0,0)");
+        shade.addColorStop(1, "rgba(0,0,0,0.38)");
+        ctx.fillStyle = shade;
+        ctx.fillRect(cx - p.r, cy - p.r, p.r * 2, p.r * 2);
+        ctx.restore();
+        ctx.strokeStyle = `rgba(${p.rim[0]}, ${p.rim[1]}, ${p.rim[2]}, 0.55)`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, p.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
 
       const limb = ctx.createRadialGradient(cx, cy, p.r * 0.65, cx, cy, p.r * 1.35);
       limb.addColorStop(0, "rgba(255,255,255,0)");
