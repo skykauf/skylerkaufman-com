@@ -72,7 +72,7 @@ for (const path of PATHS) {
         " — GitHub timeline",
         " — high school and mit",
         " — school essays",
-        " — income, spending and savings as percentages",
+        " — income, spending and savings",
         " — sports betting results in units",
       ]);
       await expect(
