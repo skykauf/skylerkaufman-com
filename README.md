@@ -14,6 +14,8 @@ Apex hub that routes to project subdomains:
 
 Analytics tools at `volleyball-analytics.skylerkaufman.com` remain deployed and reachable by direct URL / legacy redirects, but stay intentionally unlisted from the landing page. `family.skylerkaufman.com` is likewise deployed but currently unlinked from the homepage.
 
+Aggregate traffic for the hub and homepage-linked sites is at [skylerkaufman.com/visitors](https://skylerkaufman.com/visitors). The homepage link order is unchanged.
+
 Deployed as Vercel project **skylerkaufman-hub** (`www` + apex → www).
 
 Legacy volleyball paths (`/volley-chat/`, `/fivb-explorer/`, `/math-meteor/`, `/api/*`, etc.) permanently redirect to the analytics subdomain via `vercel.json`.

@@ -1,0 +1,137 @@
+body.visitors-page {
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.visitors-wrap {
+  max-width: 40rem;
+  width: min(100%, 40rem);
+  text-align: left;
+  padding-top: 2.4rem;
+  padding-bottom: 3rem;
+  pointer-events: auto;
+}
+
+.visitors-page h1,
+.visitors-page .eyebrow,
+.visitors-page .lede {
+  text-align: center;
+}
+
+.visitors-home {
+  margin: 1rem 0 0;
+  text-align: center;
+}
+
+.visitors-home a {
+  color: var(--accent);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.visitors-home a:hover,
+.visitors-home a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.visitors-home a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visitors-status {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.visitors-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.4rem 0 0;
+}
+
+.visitors-kpi {
+  border: 1px solid rgba(196, 165, 116, 0.22);
+  border-radius: 10px;
+  padding: 0.85rem 0.7rem;
+  background: rgba(12, 12, 14, 0.45);
+  text-align: center;
+}
+
+.visitors-kpi__value {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.6rem;
+  color: var(--fg);
+}
+
+.visitors-kpi__label {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.visitors-section {
+  margin-top: 1.6rem;
+}
+
+.visitors-section h2 {
+  margin: 0 0 0.6rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.visitors-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.visitors-table th,
+.visitors-table td {
+  padding: 0.45rem 0.2rem;
+  border-bottom: 1px solid rgba(196, 165, 116, 0.14);
+  text-align: left;
+  vertical-align: top;
+}
+
+.visitors-table th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.visitors-table td.num,
+.visitors-table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.visitors-note,
+.visitors-notes {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.visitors-notes {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.visitors-notes li + li {
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 520px) {
+  .visitors-kpis {
+    grid-template-columns: 1fr;
+  }
+}

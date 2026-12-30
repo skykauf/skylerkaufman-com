@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Visitors — SkylerKaufman.com</title>
+    <link rel="canonical" href="https://skylerkaufman.com/visitors" />
+    <meta
+      name="description"
+      content="Aggregate traffic for skylerkaufman.com and its linked sites, including country counts derived from IP addresses."
+    />
+    <link rel="stylesheet" href="/site-cosmic.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/visitors.css" />
+  </head>
+  <body class="cosmic-site visitors-page">
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <main class="wrap visitors-wrap">
+      <p class="eyebrow">Traffic</p>
+      <h1>Visitors</h1>
+      <p class="lede">
+        Aggregate page views for the hub and its linked sites. Counts only — no
+        IP addresses or individual visits.
+      </p>
+      <p class="visitors-home">
+        <a href="/">Back to SkylerKaufman.com</a>
+      </p>
+      <p id="visitors-status" class="visitors-status" role="status">
+        Loading traffic totals…
+      </p>
+      <div id="visitors-root" hidden></div>
+    </main>
+    <script src="/visuals.js" defer></script>
+    <script src="/visitors.js" defer></script>
+  </body>
+</html>
