@@ -140,6 +140,15 @@
       escapeHtml(labelCountry(row.code)),
       fmt(row.pageViews),
     ]);
+    const rejected = data.rejected || {};
+    const rejectedCountryRows = (rejected.countries || []).map((row) => [
+      escapeHtml(labelCountry(row.code)),
+      fmt(row.attempts),
+    ]);
+    const rejectedSeriesRows = (rejected.series || []).map((row) => [
+      escapeHtml(hourLabel(row.start)),
+      fmt(row.attempts),
+    ]);
     const regionRows = (data.regions || []).map((row) => [
       escapeHtml(
         [labelCountry(row.country), row.region].filter(Boolean).join(" · "),
@@ -225,6 +234,41 @@
                 countryRows,
               )
             : `<p class="visitors-note">No country counts in this window.</p>`
+        }
+      </section>
+      <section class="visitors-section">
+        <h2>Rejected non-US attempts</h2>
+        <p class="visitors-note">Firewall denies for non-US public visits. These are blocked requests, not page views. Counts only — no IP addresses, user agents, visit rows, or rule ids.</p>
+        <div class="visitors-kpis visitors-kpis--two" aria-label="Rejected totals">
+          <div class="visitors-kpi">
+            <span class="visitors-kpi__value">${fmt(rejected.total)}</span>
+            <span class="visitors-kpi__label">Rejected attempts</span>
+          </div>
+          <div class="visitors-kpi">
+            <span class="visitors-kpi__value">${fmt(rejected.countriesCount)}</span>
+            <span class="visitors-kpi__label">Rejected countries</span>
+          </div>
+        </div>
+        <h3 class="visitors-subhead">Countries</h3>
+        ${
+          rejectedCountryRows.length
+            ? table(
+                [{ label: "Country" }, { label: "Rejected attempts", num: true }],
+                rejectedCountryRows,
+              )
+            : `<p class="visitors-note">No rejected non-US attempts in this window.</p>`
+        }
+        <h3 class="visitors-subhead">Hourly totals</h3>
+        ${
+          rejectedSeriesRows.length
+            ? table(
+                [
+                  { label: "Hour" },
+                  { label: "Rejected attempts", num: true },
+                ],
+                rejectedSeriesRows,
+              )
+            : `<p class="visitors-note">No hourly rejected totals in this window.</p>`
         }
       </section>
       <section class="visitors-section">

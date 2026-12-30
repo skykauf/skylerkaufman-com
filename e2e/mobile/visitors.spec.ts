@@ -10,7 +10,9 @@ test.describe("visitors page", () => {
     await assertViewportMeta(page);
     await expect(page.getByRole("heading", { name: "Visitors" })).toBeVisible();
     await expect(
-      page.getByText("Aggregate page views for the hub and its linked sites."),
+      page.getByText(
+        "Aggregate page views for the hub and its linked sites, plus rejected",
+      ),
     ).toBeVisible();
     await expect(page.locator('a[href="/"]')).toBeVisible();
     const body = await page.locator("body").innerText();
