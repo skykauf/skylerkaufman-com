@@ -140,6 +140,18 @@
       escapeHtml(labelCountry(row.code)),
       fmt(row.pageViews),
     ]);
+    const regionRows = (data.regions || []).map((row) => [
+      escapeHtml(
+        [labelCountry(row.country), row.region].filter(Boolean).join(" · "),
+      ),
+      fmt(row.pageViews),
+    ]);
+    const cityRows = (data.cities || []).map((row) => [
+      escapeHtml(
+        [row.city, labelCountry(row.country)].filter(Boolean).join(", "),
+      ),
+      fmt(row.pageViews),
+    ]);
     const pathRows = (data.paths || []).map((row) => [
       escapeHtml(row.path),
       fmt(row.pageViews),
@@ -205,7 +217,7 @@
       </section>
       <section class="visitors-section">
         <h2>Countries</h2>
-        <p class="visitors-note">IP-derived country counts for page views. Region and city were not available in the retained host logs.</p>
+        <p class="visitors-note">IP-derived country counts for page views across the hub and linked sites.</p>
         ${
           countryRows.length
             ? table(
@@ -217,7 +229,25 @@
       </section>
       <section class="visitors-section">
         <h2>Regions and cities</h2>
-        <p class="visitors-note">Region and city counts are not available from the retained request records on this plan. The host can attach those geotags to a live request, but they are not kept in the 12-hour log window used here.</p>
+        <p class="visitors-note">New hub visits are counted from live request headers. Only region and city totals are kept. Earlier visits and linked sites stay country-only.</p>
+        <h3 class="visitors-subhead">Regions</h3>
+        ${
+          regionRows.length
+            ? table(
+                [{ label: "Region" }, { label: "Page views", num: true }],
+                regionRows,
+              )
+            : `<p class="visitors-note">No region counts recorded yet in this window.</p>`
+        }
+        <h3 class="visitors-subhead">Cities</h3>
+        ${
+          cityRows.length
+            ? table(
+                [{ label: "City" }, { label: "Page views", num: true }],
+                cityRows,
+              )
+            : `<p class="visitors-note">No city counts recorded yet in this window.</p>`
+        }
       </section>
       <section class="visitors-section">
         <h2>Likely bots</h2>

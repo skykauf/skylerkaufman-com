@@ -95,6 +95,13 @@ body.visitors-page {
   color: var(--accent);
 }
 
+.visitors-subhead {
+  margin: 0.9rem 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--fg);
+}
+
 .visitors-table {
   width: 100%;
   border-collapse: collapse;
